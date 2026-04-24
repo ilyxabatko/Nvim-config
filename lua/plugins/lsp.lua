@@ -53,7 +53,7 @@ return {
           vim.bo[args.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 
           ---@diagnostic disable-next-line: missing-parameter, param-type-mismatch
-          if client.supports_method("textDocument/formatting") then
+          if client:supports_method("textDocument/formatting") then
             vim.api.nvim_create_autocmd("BufWritePre", {
               buffer = args.buf,
               callback = function()
